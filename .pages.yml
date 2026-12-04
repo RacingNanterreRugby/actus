@@ -1,0 +1,32 @@
+# Espace « Rédaction » du Racing Nanterre Rugby : uniquement les actus.
+# Les personnes invitées ici ne peuvent rien modifier d'autre sur le site.
+
+media:
+  input: photos
+  output: /actus/photos
+  categories: [image]
+
+content:
+  - name: articles
+    label: Actus
+    type: collection
+    path: articles
+    format: json
+    filename: "{year}-{month}-{day}-{primary}.json"
+    view:
+      fields: [titre, date]
+      primary: titre
+      sort: [date]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: titre, label: Titre, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - name: rubrique
+        label: Rubrique
+        type: select
+        default: Vie du club
+        options:
+          values: [Vie du club, École de rugby, Jeunes, Seniors, Féminines, Rugby loisir, Rugby adapté, Partenaires]
+      - { name: photo, label: Photo principale, type: image, required: true }
+      - { name: texte, label: "Texte (laissez une ligne vide entre deux paragraphes)", type: text, required: true }
+      - { name: galerie, label: "Autres photos (facultatif)", type: image, options: { multiple: true } }
