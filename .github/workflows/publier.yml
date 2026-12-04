@@ -17,6 +17,11 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node scripts/construire.mjs
+      - name: Alléger les photos (2000 px max, pour un site rapide)
+        run: |
+          command -v mogrify >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick)
+          find _site/photos -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) -exec mogrify -auto-orient -resize '2000x2000>' -strip -quality 82 {} +
+          du -sh _site/photos
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
